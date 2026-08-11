@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rio EditzZ — Premium Payroll</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18223a;--text:#eef2ff;--muted:#9aa6c1;--line:#26324d;--accent:#7c5cff;--accent2:#19c3a3;--danger:#ef5b67;--shadow:0 18px 50px #0004}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#090e1b,#10182c);color:var(--text);font-family:Inter,Arial,"Noto Sans Sinhala",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#0a0f1d;border-right:1px solid var(--line);padding:22px 14px;position:fixed;height:100vh;z-index:10}.brand{display:flex;gap:11px;align-items:center;padding:8px 10px 25px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#b16cff);display:grid;place-items:center;font-weight:900}.brand b{font-size:17px}.brand small{display:block;color:var(--muted);margin-top:3px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#b9c3d9;text-align:left;padding:12px;border-radius:10px}.nav button:hover,.nav button.active{background:#1a2340;color:white}.nav button.active{box-shadow:inset 3px 0 var(--accent)}.content{margin-left:245px;width:calc(100% - 245px)}.top{height:74px;border-bottom:1px solid var(--line);background:#0b1120dd;backdrop-filter:blur(15px);display:flex;justify-content:space-between;align-items:center;padding:0 26px;position:sticky;top:0;z-index:8}.top .title{font-size:20px;font-weight:800}.user{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:#273354;display:grid;place-items:center}.role{font-size:11px;color:#b8a9ff}.main{padding:25px;max-width:1450px;margin:auto}.tab{display:none}.tab.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(145deg,#141d34,#10182b);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.card .label{color:var(--muted);font-size:12px}.card .value{font-size:28px;font-weight:900;margin-top:9px}.card .sub{font-size:11px;color:#7d8aa7;margin-top:5px}.icon{float:right;width:35px;height:35px;border-radius:10px;background:#211e4a;display:grid;place-items:center;color:#bcaeff}.panel{background:#111a2d;border:1px solid var(--line);border-radius:18px;padding:19px;margin-top:16px;box-shadow:var(--shadow)}h2{margin:0 0 5px;font-size:25px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:6px;min-width:145px;flex:1}.field label{font-size:11px;color:var(--muted)}input,select{background:#0c1426;color:#f2f5ff;border:1px solid var(--line);padding:10px 11px;border-radius:10px;outline:none}input:focus,select:focus{border-color:#765df3}.btn{border:0;border-radius:10px;padding:10px 14px;color:white;background:linear-gradient(135deg,var(--accent),#6546df);font-weight:700}.btn.green{background:linear-gradient(135deg,#12ad8f,#18c8a6)}.btn.red{background:linear-gradient(135deg,#d94350,#f05b68)}.btn.ghost{background:#1a243b;color:#d8def0}.table{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;font-size:12px}th{color:#8f9bb5;font-weight:600}.badge{padding:5px 8px;border-radius:20px;background:#222d4a;color:#cfd7ed;font-size:10px}.badge.green{background:#123b35;color:#6de3c8}.badge.orange{background:#44351d;color:#ffd37b}.actions{display:flex;gap:5px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:25px}.progress{height:7px;background:#202b45;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px}.chart{height:190px;display:flex;align-items:end;gap:10px;padding-top:20px}.bar{flex:1;background:linear-gradient(#8065ff,#3b2b83);border-radius:7px 7px 2px 2px;min-height:8px;position:relative}.bar span{position:absolute;bottom:-20px;width:100%;text-align:center;color:#7885a1;font-size:9px}.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:50;padding:20px;overflow:auto}.modal.open{display:block}.modalbox{max-width:760px;margin:30px auto;background:#111a2d;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.close{float:right;background:none;border:0;color:white;font-size:26px}.payslip{background:white;color:#111;border-radius:12px;padding:30px;margin-top:15px}.payslip h1{margin:0;color:#222}.payslip table{color:#111}.payslip th{color:#555}.total{font-size:22px;font-weight:900}.hide{display:none!important}
+@media(max-width:900px){.sidebar{width:70px;padding:15px 8px}.brand div:not(.logo),.nav button span{display:none}.content{margin-left:70px;width:calc(100% - 70px)}.brand{padding-bottom:18px;justify-content:center}.nav button{text-align:center}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.top{padding:0 13px}.main{padding:13px}.cards{grid-template-columns:1fr 1fr}.card .value{font-size:22px}.panel{padding:13px}.field{min-width:100%}.sidebar{position:fixed}.top .title{font-size:16px}}
+@media print{body{background:white;color:#111}.sidebar,.top,.no-print{display:none!important}.content{margin:0;width:100%}.tab{display:none}.print-target{display:block!important}.panel{border:0;box-shadow:none}.payslip{display:block!important}}
+</style>
+
+<style id="mobile-responsive">
+@media (max-width: 900px){
+  :root{--sidebar:0px}
+  body{overflow-x:hidden}
+  .app{display:block;min-height:100vh}
+  .sidebar{
+    position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:auto;
+    z-index:1000;display:flex;flex-direction:row;align-items:center;
+    overflow-x:auto;overflow-y:hidden;padding:7px 8px;
+    background:rgba(13,18,32,.98);border-top:1px solid var(--line);
+    border-right:0;gap:5px
+  }
+  .sidebar .brand,.sidebar .nav-title,.sidebar .userbox,.sidebar .logout{display:none}
+  .sidebar nav{display:flex;gap:5px;width:max-content}
+  .sidebar nav button{
+    min-width:72px;width:auto;min-height:52px;padding:7px 9px;
+    display:flex;flex-direction:column;justify-content:center;gap:3px;
+    font-size:10px;border-radius:10px;white-space:nowrap
+  }
+  .sidebar nav button span{font-size:10px}
+  .main{margin-left:0;padding:14px 12px 88px;width:100%;min-width:0}
+  .topbar{position:sticky;top:0;z-index:900;padding:10px 0;background:rgba(7,11,20,.94);backdrop-filter:blur(10px)}
+  .topbar h1{font-size:19px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row{display:grid;grid-template-columns:1fr;gap:10px}
+  .field{width:100%;min-width:0}
+  input,select,textarea,button{max-width:100%;box-sizing:border-box}
+  .btn{min-height:44px;width:100%}
+  .row>.btn{width:100%}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .card{padding:12px;min-width:0}
+  .card .value{font-size:20px}
+  .panel{padding:13px;margin-bottom:12px}
+  h2{font-size:20px}
+  h3{font-size:16px}
+  .table{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+  table{min-width:680px;font-size:12px}
+  th,td{padding:8px 7px}
+  .modal{padding:10px;align-items:flex-start;overflow-y:auto}
+  .modalbox{width:100%;max-width:100%;margin:10px 0 90px;border-radius:14px;padding:16px}
+  .actions{display:flex;flex-wrap:wrap;gap:6px}
+  .actions .btn{width:auto;min-width:100px}
+  .empty{padding:22px 10px}
+}
+@media (max-width: 480px){
+  .main{padding-left:9px;padding-right:9px}
+  .cards{grid-template-columns:1fr 1fr}
+  .card .label{font-size:9px}
+  .card .value{font-size:18px}
+  .sidebar nav button{min-width:66px;padding-left:7px;padding-right:7px}
+  .topbar .right{gap:5px}
+  .topbar .right .btn{width:auto;min-width:0;padding:9px}
+  .brand-title{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo">R</div><div><b>Rio EditzZ</b><small>Payroll Pro</small></div></div>
+<div class="nav">
+<button class="active" data-tab="dashboard">◈ <span>Dashboard</span></button>
+<button data-tab="employees">♙ <span>Employees</span></button>
+<button data-tab="attendance">✓ <span>Attendance</span></button>
+<button data-tab="payroll">৳ <span>Payroll</span></button>
+<button data-tab="history">▣ <span>Salary History</span></button>
+<button data-tab="leave">◷ <span>Leave Management</span></button>
+<button data-tab="advances">৳ <span>Advances / Loans</span></button>
+<button data-tab="reports">▤ <span>Reports</span></button>
+<button data-tab="salaryDownload">⇩ <span>Salary Downloads</span></button>
+<button data-tab="settings">⚙ <span>Business Settings</span></button>
+<button data-tab="users">⚙ <span>Users & Roles</span></button>
+<button data-tab="backup">↥ <span>Backup</span></button>
+</div>
+</aside>
+<div class="content">
+<header class="top"><div class="title" id="pageTitle">Dashboard</div><div class="user"><div><b id="userName">Admin</b><div class="role" id="userRole">ADMIN</div></div><div class="avatar">A</div><button class="btn ghost no-print" onclick="logout()">Logout</button></div></header>
+<main class="main">
+
+<section id="dashboard" class="tab active">
+<h2>Good evening 👋</h2><div class="muted">Here’s your payroll overview.</div>
+<div class="cards" style="margin-top:16px">
+<div class="card"><div class="icon">♙</div><div class="label">TOTAL EMPLOYEES</div><div class="value" id="dEmp">0</div><div class="sub">Active staff</div></div>
+<div class="card"><div class="icon">✓</div><div class="label">PRESENT TODAY</div><div class="value" id="dPresent">0</div><div class="sub" id="dPresentSub">0% attendance</div></div>
+<div class="card"><div class="icon">⏱</div><div class="label">OT HOURS TODAY</div><div class="value" id="dOt">0</div><div class="sub">Across all employees</div></div>
+<div class="card"><div class="icon">৳</div><div class="label">THIS MONTH PAID</div><div class="value" id="dPaid">Rs. 0</div><div class="sub" id="dPaidSub">0 salary records</div></div>
+</div>
+<div class="grid2">
+<div class="panel"><h3>Attendance — Last 7 Days</h3><div class="chart" id="chart"></div></div>
+<div class="panel"><h3>Quick Actions</h3><div class="actions" style="margin-top:15px"><button class="btn" onclick="go('employees')">+ Add Employee</button><button class="btn green" onclick="go('attendance')">✓ Mark Attendance</button><button class="btn ghost" onclick="go('payroll')">৳ Create Payroll</button></div><hr><div class="muted">Tip: record Start and Off times to calculate OT automatically.</div></div>
+</div>
+</section>
+
+<section id="employees" class="tab"><h2>Employees</h2><div class="muted">Manage staff profiles and individual pay rules.</div>
+<div class="panel"><div class="row">
+<div class="field"><label>FULL NAME</label><input id="en" placeholder="Employee name"></div><div class="field"><label>WMP ID (AUTO)</label><input id="eid" readonly placeholder="RIO-0001"></div>
+<div class="field"><label>DAILY SALARY</label><input id="ed" type="number" min="0"></div><div class="field"><label>OT RATE / HOUR</label><input id="eo" type="number" min="0"></div>
+<div class="field"><label>SCHEDULED END</label><input id="ee" type="time" value="17:00"></div><div class="field"><label>PAY CYCLE</label><select id="ec"><option value="daily">Daily</option><option value="7">Every 7 days</option><option value="10">Every 10 days</option><option value="monthly">Monthly</option></select></div>
+<button class="btn" onclick="addEmployee()">Add Employee</button></div></div>
+<div class="panel table"><input id="empSearch" placeholder="Search employee..." oninput="renderEmployees()" style="max-width:280px"><table><thead><tr><th>EMPLOYEE</th><th>ID</th><th>DAILY</th><th>OT/HR</th><th>END</th><th>CYCLE</th><th>ACTIONS</th></tr></thead><tbody id="empRows"></tbody></table></div></section>
+
+<section id="attendance" class="tab"><h2>Attendance</h2><div class="muted">Manual attendance with automatic OT calculation.</div>
+<div class="panel"><div class="row"><div class="field"><label>ATTENDANCE DATE</label><input id="ad" type="date" title="Select attendance date"></div><button class="btn ghost" onclick="markAll(true)">Mark All Present</button><button class="btn ghost" onclick="markAll(false)">Mark All Absent</button></div>
+<div class="table"><table><thead><tr><th>EMPLOYEE</th><th>PRESENT</th><th>START</th><th>OFF</th><th>AUTO OT</th><th>OT OVERRIDE</th><th>NOTE</th><th>SAVE</th></tr></thead><tbody id="attRows"></tbody></table></div></div></section>
+
+<section id="payroll" class="tab"><h2>Payroll</h2><div class="muted">Create a detailed salary sheet for any employee and period.</div>
+<div class="panel"><div class="row"><div class="field"><label>EMPLOYEE</label><select id="pe"></select></div><div class="field"><label>FROM DATE</label><input id="pf" type="date" title="Select start date"></div><div class="field"><label>TO DATE</label><input id="pt" type="date" title="Select end date"></div><button class="btn" onclick="calculatePayroll()">Calculate</button></div><div id="payArea"></div></div></section>
+
+<section id="history" class="tab"><h2>Salary History</h2><div class="muted">Every saved payroll remains here for reporting and payslips.</div>
+<div class="panel table"><input id="histSearch" placeholder="Search employee..." oninput="renderHistory()" style="max-width:280px"><table><thead><tr><th>DATE</th><th>EMPLOYEE</th><th>PERIOD</th><th>NET PAY</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="histRows"></tbody></table></div></section>
+
+
+<section id="leave" class="tab"><h2>Leave Management</h2><div class="muted">Track leave requests and balances.</div>
+<div class="panel"><div class="row">
+<div class="field"><label>EMPLOYEE</label><select id="le"><option value="">Select employee</option></select></div>
+<div class="field"><label>FROM</label><input id="lf" type="date"></div>
+<div class="field"><label>TO</label><input id="lt" type="date"></div>
+<div class="field"><label>TYPE</label><select id="ltype"><option>Annual Leave</option><option>Casual Leave</option><option>Sick Leave</option><option>No Pay Leave</option></select></div>
+<button class="btn" onclick="addLeave()">Add Leave</button></div>
+<div class="table"><table><thead><tr><th>EMPLOYEE</th><th>PERIOD</th><th>TYPE</th><th>DAYS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="leaveRows"></tbody></table></div></div></section>
+
+<section id="advances" class="tab"><h2>Advances / Loans</h2><div class="muted">Record advances/loans. The selected deduction is automatically deducted from salary until the balance is paid.</div>
+<div class="panel"><div class="row">
+<div class="field"><label>EMPLOYEE</label><select id="ae"><option value="">Select employee</option></select></div>
+<div class="field"><label>DATE</label><input id="avdate" type="date"></div>
+<div class="field"><label>AMOUNT</label><input id="avamt" type="number" min="0"></div>
+<div class="field"><label>DESCRIPTION</label><input id="avdesc" placeholder="Salary advance / loan"></div><div class="field"><label>DEDUCT FROM SALARY</label><input id="avdeduct" type="number" min="0" placeholder="Monthly deduction"></div>
+<button class="btn" onclick="addAdvance()">Add Record</button></div>
+<div class="table"><table><thead><tr><th>DATE</th><th>EMPLOYEE</th><th>DESCRIPTION</th><th>AMOUNT</th><th>BALANCE</th><th>DEDUCTION</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="advanceRows"></tbody></table></div></div></section>
+
+
+<section id="salaryDownload" class="tab"><h2>Salary Download Center</h2>
+<div class="muted">Choose exactly where and what salary documents you want to download.</div>
+<div class="panel">
+  <div class="row">
+    <div class="field"><label>EMPLOYEE</label><select id="sdEmployee"><option value="">All Employees</option></select></div>
+    <div class="field"><label>FROM DATE</label><input id="sdFrom" type="date"></div>
+    <div class="field"><label>TO DATE</label><input id="sdTo" type="date"></div>
+    <div class="field"><label>DOWNLOAD FORMAT</label><select id="sdFormat"><option value="pdf">PDF</option><option value="print">Print / Save as PDF</option><option value="csv">CSV</option></select></div>
+    <div class="field"><label>DOWNLOAD DESTINATION</label><select id="sdDestination">
+      <option value="browser">Browser Downloads</option>
+      <option value="print">Print / Save dialog</option>
+      <option value="share">Share / Save to device</option>
+    </select></div>
+    <button class="btn" onclick="downloadSalary()">Download Salary</button>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="label">PAYSLIPS</div><div class="value" id="sdCount">0</div></div>
+    <div class="card"><div class="label">TOTAL SALARY</div><div class="value" id="sdTotal">0</div></div>
+  </div>
+  <div id="sdPreview"></div>
+</div></section>
+
+<section id="reports" class="tab"><h2>Reports</h2><div class="muted">Quick payroll and attendance reports.</div>
+<div class="panel"><div class="row">
+<div class="field"><label>FROM</label><input id="rf" type="date"></div>
+<div class="field"><label>TO</label><input id="rt" type="date"></div>
+<button class="btn" onclick="generateReport()">Generate Report</button>
+<button class="btn ghost" onclick="window.print()">Print / Save PDF</button></div><div id="reportArea"></div></div></section>
+
+<section id="settings" class="tab"><h2>Company Settings</h2><div class="muted">Customize the company identity shown in the app and payslips.</div>
+<div class="panel"><div class="row">
+<div class="field"><label>COMPANY NAME</label><input id="csname"></div>
+<div class="field"><label>PHONE</label><input id="csphone"></div>
+<div class="field"><label>EMAIL</label><input id="csemail"></div>
+<div class="field"><label>ADDRESS</label><input id="csaddress"></div>
+<div class="field"><label>CURRENCY</label><input id="cscurrency" value="Rs."></div>
+<button class="btn" onclick="saveSettings()">Save Settings</button></div></div></section>
+<section id="users" class="tab"><h2>Users & Roles</h2><div class="muted">Control who can manage the payroll system.</div>
+<div class="panel"><div class="row"><div class="field"><label>USERNAME</label><input id="un"></div><div class="field"><label>PASSWORD</label><input id="up" type="password"></div><div class="field"><label>ROLE</label><select id="ur"><option>Admin</option><option>Manager</option><option>Viewer</option></select></div><button class="btn" onclick="addUser()">Create User</button></div><div class="table"><table><thead><tr><th>USERNAME</th><th>ROLE</th><th>ACTION</th></tr></thead><tbody id="userRows"></tbody></table></div></div></section>
+
+<section id="backup" class="tab"><h2>Backup & Restore</h2><div class="muted">Keep a safe copy of your payroll data.</div><div class="panel"><button class="btn" onclick="backup()">Download Backup</button> <input type="file" accept=".json" onchange="restore(event)"> <button class="btn red" onclick="wipe()">Delete All Data</button></div></section>
+</main></div></div>
+
+<div class="modal open" id="login"><div class="modalbox" style="max-width:470px"><div class="brand" style="padding:0 0 18px"><div class="logo">R</div><div><b id="loginBrand">Rio EditzZ</b><small>Payroll Pro</small></div></div><h2>Welcome back</h2><div class="muted">Sign in to manage payroll.</div><div class="panel" style="margin-top:15px"><div class="field"><label>USERNAME</label><input id="lu" value="admin"></div><br><div class="field"><label>PASSWORD</label><input id="lp" type="password" value="admin123"></div><br><button class="btn" style="width:100%" onclick="doLogin()">Sign In</button><p class="muted">Demo: admin / admin123</p><button class="btn ghost" style="width:100%" onclick="openBusinessSetup()">＋ Create / Switch Business</button></div></div></div>
+
+<div class="modal" id="businessSetup"><div class="modalbox"><button class="close" onclick="businessSetup.classList.remove('open')">×</button>
+<h2>Business Setup</h2><div class="muted">Use Rio EditzZ or create a payroll workspace for any business.</div>
+<div class="row" style="margin-top:15px">
+<div class="field"><label>BUSINESS NAME</label><input id="bsname" placeholder="ABC Construction"></div>
+<div class="field"><label>BUSINESS CODE</label><input id="bscode" placeholder="ABC" maxlength="6"></div>
+<div class="field"><label>PHONE</label><input id="bsphone"></div>
+<div class="field"><label>EMAIL</label><input id="bsemail"></div>
+<div class="field"><label>ADDRESS</label><input id="bsaddress"></div>
+<div class="field"><label>CURRENCY</label><input id="bscurrency" value="Rs."></div>
+<div class="field"><label>DEFAULT WORK START</label><input id="bsstart" type="time" value="08:00"></div>
+<div class="field"><label>DEFAULT WORK END</label><input id="bsend" type="time" value="17:00"></div>
+<div class="field"><label>DEFAULT OT RATE / HOUR</label><input id="bsot" type="number" min="0"></div>
+</div><br><button class="btn" onclick="createBusiness()">Create Business Workspace</button>
+<div class="panel"><b>Existing workspaces</b><div id="businessList" class="table"></div></div></div></div>
+<div class="modal" id="editModal"><div class="modalbox"><button class="close" onclick="closeEdit()">×</button><h2>Edit Employee</h2><div class="row"><input id="xid" type="hidden"><div class="field"><label>NAME</label><input id="xn"></div><div class="field"><label>ID</label><input id="xi"></div><div class="field"><label>DAILY</label><input id="xd" type="number"></div><div class="field"><label>OT/HR</label><input id="xo" type="number"></div><div class="field"><label>END</label><input id="xe" type="time"></div><div class="field"><label>CYCLE</label><select id="xc"><option value="daily">Daily</option><option value="7">Every 7 days</option><option value="10">Every 10 days</option><option value="monthly">Monthly</option></select></div></div><br><button class="btn" onclick="saveEdit()">Save Changes</button></div></div>
+
+<script>
+const KEY='rio_editzz_multi_v6';
+let db=JSON.parse(localStorage.getItem(KEY)||'null') || {
+  businesses:[{
+    id:'default-rio',
+    name:'Rio EditzZ',
+    code:'RIO',
+    phone:'',
+    email:'',
+    address:'',
+    currency:'Rs.',
+    start:'08:00',
+    end:'17:00',
+    ot:0,
+    employees:[],attendance:[],history:[],leaves:[],advances:[],
+    users:[{u:'admin',p:'admin123',r:'Admin'}]
+  }],
+  activeBusiness:'default-rio'
+};
+let current=null, business=null;
+function getBusiness(){return db.businesses.find(b=>b.id===db.activeBusiness)||db.businesses[0]}
+function syncBusiness(){business=getBusiness(); if(!business)return; }
+syncBusiness();
+const today=()=>new Date().toISOString().slice(0,10),money=n=>(business?.currency||'Rs.')+' '+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db)); ad.value=today(); pf.value=today(); pt.value=today();
+function doLogin(){syncBusiness();let u=business.users.find(x=>x.u===lu.value&&x.p===lp.value);if(!u)return alert('Invalid login');current=u;login.classList.remove('open');document.getElementById('loginBrand').textContent=business.name;userName.textContent=u.u;userRole.textContent=u.r.toUpperCase();applyRole();refresh()}
+
+function openBusinessSetup(){login.classList.remove('open');renderBusinesses();businessSetup.classList.add('open')}
+function slugCode(name){let s=(name||'RIO').replace(/[^A-Za-z0-9]/g,'').toUpperCase();return (s.slice(0,3)||'RIO')}
+function renderBusinesses(){businessList.innerHTML=db.businesses.map(b=>`<div style="padding:10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px"><span><b>${esc(b.name)}</b><small style="display:block;color:#8d99b4">${esc(b.code)} · ${esc(b.currency||'Rs.')}</small></span><button class="btn ghost" onclick="switchBusiness('${b.id}')">Use</button></div>`).join('')}
+function createBusiness(){
+ let name=bsname.value.trim(); if(!name)return alert('Enter business name');
+ let code=(bscode.value.trim()||slugCode(name)).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)||'BIZ';
+ let id=crypto.randomUUID();
+ let b={id,name,code,phone:bsphone.value.trim(),email:bsemail.value.trim(),address:bsaddress.value.trim(),currency:bscurrency.value.trim()||'Rs.',start:bsstart.value||'08:00',end:bsend.value||'17:00',ot:+bsot.value||0,employees:[],attendance:[],history:[],leaves:[],advances:[],users:[{u:'admin',p:'admin123',r:'Admin'}]};
+ db.businesses.push(b);db.activeBusiness=id;syncBusiness();save();businessSetup.classList.remove('open');loginBrand.textContent=business.name;alert('Business workspace created. Demo login: admin / admin123');refresh()
+}
+function switchBusiness(id){db.activeBusiness=id;syncBusiness();save();businessSetup.classList.remove('open');loginBrand.textContent=business.name;login.classList.add('open');lu.value='admin';lp.value='admin123'}
+function logout(){current=null;login.classList.add('open')}
+function go(t){document.querySelector(`[data-tab="${t}"]`).click()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');pageTitle.textContent=b.textContent.replace(/[◈♙✓৳▣⚙↥]/g,'').trim();refresh()});
+function applyRole(){let r=current.r;document.querySelectorAll('.nav button').forEach(b=>{let t=b.dataset.tab;b.style.display=(r==='Viewer'&&['employees','attendance','users','backup','leave','advances','settings'].includes(t))?'none':''})}
+function nextWmpId(){
+  let max=0;
+  business.employees.forEach(e=>{
+    const m=String(e.empId||'').match(/^[A-Z0-9]+-(\d+)$/i);
+    if(m) max=Math.max(max,parseInt(m[1],10));
+  });
+  return (business.code||slugCode(business.name))+'-'+String(max+1).padStart(4,'0');
+}
+function previewWmpId(){ if(typeof eid!=='undefined') eid.value=nextWmpId(); }
+function addEmployee(){if(current.r==='Viewer')return;let name=en.value.trim();if(!name)return alert('Enter employee name');let autoId=nextWmpId();business.employees.push({id:crypto.randomUUID(),name,empId:autoId,daily:+ed.value||0,ot:+eo.value||0,end:ee.value||business.end||'17:00',cycle:ec.value});[en,eid,ed,eo].forEach(x=>x.value='');save();refresh();previewWmpId()}
+function removeEmployee(id){if(current.r==='Viewer')return;if(confirm('Remove this employee?')){business.employees=business.employees.filter(e=>e.id!==id);save();refresh()}}
+function editEmployee(id){let e=business.employees.find(x=>x.id===id);xid.value=id;xn.value=e.name;xi.value=e.empId;xd.value=e.daily;xo.value=e.ot;xe.value=e.end;xc.value=e.cycle;editModal.classList.add('open')}
+function closeEdit(){editModal.classList.remove('open')}
+function saveEdit(){let e=business.employees.find(x=>x.id===xid.value);Object.assign(e,{name:xn.value.trim(),empId:xi.value.trim(),daily:+xd.value||0,ot:+xo.value||0,end:xe.value,cycle:xc.value});save();closeEdit();refresh()}
+function cycle(c){return c==='daily'?'Daily':c==='7'?'7 Days':c==='10'?'10 Days':'Monthly'}
+function renderEmployees(){let q=(empSearch?.value||'').toLowerCase();let arr=business.employees.filter(e=>(e.name+' '+e.empId).toLowerCase().includes(q));empRows.innerHTML=arr.length?arr.map(e=>`<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.empId)}</td><td>${money(e.daily)}</td><td>${money(e.ot)}</td><td>${e.end}</td><td><span class="badge">${cycle(e.cycle)}</span></td><td class="actions"><button class="btn ghost" onclick="editEmployee('${e.id}')">Edit</button><button class="btn red" onclick="removeEmployee('${e.id}')">Remove</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No employees found.</td></tr>'}
+function getA(id,date){return business.attendance.find(a=>a.employeeId===id&&a.date===date)}
+function autoOt(id,off){let e=business.employees.find(x=>x.id===id);if(!e||!off||!e.end)return 0;let [h,m]=off.split(':').map(Number),[eh,em]=e.end.split(':').map(Number),d=h*60+m-(eh*60+em);if(d<0)d+=1440;return Math.max(0,d/60)}
+function renderAttendance(){let date=ad.value||today();attRows.innerHTML=business.employees.map(e=>{let a=getA(e.id,date)||{};return `<tr><td><b>${esc(e.name)}</b></td><td><input id="pr${e.id}" type="checkbox" ${a.present?'checked':''}></td><td><input id="st${e.id}" type="time" value="${a.start||''}"></td><td><input id="of${e.id}" type="time" value="${a.off||''}" oninput="document.getElementById('ao${e.id}').textContent=autoOt('${e.id}',this.value).toFixed(2)"></td><td id="ao${e.id}">${autoOt(e.id,a.off||'').toFixed(2)}</td><td><input id="mo${e.id}" type="number" step=".25" min="0" value="${a.manualOt??''}" placeholder="Auto"></td><td><input id="nt${e.id}" value="${esc(a.note||'')}"></td><td><button class="btn" onclick="saveAttendance('${e.id}')">Save</button></td></tr>`}).join('')}
+function saveAttendance(id){let a=getA(id,ad.value);if(!a){a={employeeId:id,date:ad.value};business.attendance.push(a)}a.present=document.getElementById('pr'+id).checked;a.start=document.getElementById('st'+id).value;a.off=document.getElementById('of'+id).value;a.autoOt=autoOt(id,a.off);let m=document.getElementById('mo'+id).value;a.manualOt=m===''?null:+m;a.otHours=a.manualOt===null?a.autoOt:a.manualOt;a.note=document.getElementById('nt'+id).value;save();refresh();alert('Attendance saved')}
+function markAll(v){business.employees.forEach(e=>{let a=getA(e.id,ad.value);if(!a){a={employeeId:e.id,date:ad.value};business.attendance.push(a)}a.present=v});save();refresh()}
+ad.onchange=renderAttendance;
+function populatePayroll(){pe.innerHTML='<option value="">Select employee</option>'+business.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}
+function calculatePayroll(){let e=business.employees.find(x=>x.id===pe.value);if(!e||!pf.value||!pt.value)return alert('Select employee and dates');let rec=business.attendance.filter(a=>a.employeeId===e.id&&a.date>=pf.value&&a.date<=pt.value&&a.present),days=rec.length,ot=rec.reduce((s,a)=>s+(+a.otHours||0),0),base=days*e.daily,otp=ot*e.ot;payArea.innerHTML=`<div class="payslip" id="liveSlip"><div style="display:flex;justify-content:space-between;gap:20px"><div><h1>${esc(business?.name||'Rio EditzZ')}</h1><div>Salary Payslip</div></div><div style="text-align:right"><b>${today()}</b><br><span>PAYSLIP</span></div></div><hr><p><b>Employee:</b> ${esc(e.name)}<br><b>Employee ID:</b> ${esc(e.empId)}<br><b>Period:</b> ${pf.value} — ${pt.value}</p><table><tr><td>Worked Days</td><td>${days}</td></tr><tr><td>Basic Salary</td><td>${money(base)}</td></tr><tr><td>OT Hours</td><td>${ot.toFixed(2)}</td></tr><tr><td>OT Pay</td><td>${money(otp)}</td></tr><tr><td>Allowances</td><td><input id="pa" type="number" value="0" min="0" oninput="updateSlip(${base},${otp})"></td></tr><tr><td>Deductions</td><td><input id="pd" type="number" value="0" min="0" oninput="updateSlip(${base},${otp})"></td></tr><tr><td>Advance</td><td><input id="pv" type="number" value="0" min="0" oninput="updateSlip(${base},${otp})"></td></tr><tr><th class="total">NET PAY</th><th class="total" id="net">${money(base+otp)}</th></tr></table><div class="actions no-print" style="margin-top:15px"><button class="btn green" onclick="savePayroll('${e.id}',${days},${ot},${base},${otp})">Save as Paid</button><button class="btn" onclick="window.print()">Print / Save PDF</button></div></div>`}
+function updateSlip(base,otp){let a=+pa.value||0,d=+pd.value||0,v=+pv.value||0;net.textContent=money(base+otp+a-d-v)}
+function savePayroll(eid,days,ot,base,otp){let a=+pa.value||0,d=+pd.value||0,v=+pv.value||0,total=base+otp+a-d-v;business.history.push({id:crypto.randomUUID(),created:today(),employeeId:eid,from:pf.value,to:pt.value,days,ot,base,otp,allowance:a,deduction:d,advance:v,total,status:'Paid'});save();refresh();alert('Payroll saved')}
+function renderHistory(){let q=(histSearch?.value||'').toLowerCase();let arr=business.history.filter(h=>(business.employees.find(e=>e.id===h.employeeId)?.name||'').toLowerCase().includes(q));histRows.innerHTML=arr.slice().reverse().map(h=>{let e=business.employees.find(x=>x.id===h.employeeId);return `<tr><td>${h.created}</td><td>${esc(e?.name||'Deleted')}</td><td>${h.from} → ${h.to}</td><td><b>${money(h.total)}</b></td><td><span class="badge green">${h.status}</span></td><td><button class="btn ghost" onclick="viewHistory('${h.id}')">View</button></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No salary records.</td></tr>'}
+function viewHistory(id){let h=business.history.find(x=>x.id===id),e=business.employees.find(x=>x.id===h.employeeId);payArea.innerHTML=`<div class="payslip print-target"><h1>${esc(business?.name||'Rio EditzZ')}</h1><div>Salary Payslip</div><hr><p><b>Employee:</b> ${esc(e?.name||'Deleted')}<br><b>ID:</b> ${esc(e?.empId||'')}<br><b>Period:</b> ${h.from} — ${h.to}</p><table><tr><td>Worked Days</td><td>${h.days}</td></tr><tr><td>Basic Salary</td><td>${money(h.base)}</td></tr><tr><td>OT (${h.ot.toFixed(2)} hrs)</td><td>${money(h.otp)}</td></tr><tr><td>Allowances</td><td>${money(h.allowance)}</td></tr><tr><td>Deductions</td><td>${money(h.deduction)}</td></tr><tr><td>Advance</td><td>${money(h.advance)}</td></tr><tr><th class="total">NET PAY</th><th class="total">${money(h.total)}</th></tr></table><p>Status: <b>${h.status}</b></p><button class="btn no-print" onclick="window.print()">Print / Save PDF</button></div>`;go('payroll')}
+function addUser(){if(current.r!=='Admin')return alert('Admin only');if(!un.value||!up.value)return alert('Enter username and password');business.users.push({u:un.value,p:up.value,r:ur.value});un.value='';up.value='';save();refresh()}
+function renderUsers(){userRows.innerHTML=business.users.map((u,i)=>`<tr><td>${esc(u.u)}</td><td><span class="badge">${u.r}</span></td><td>${i?`<button class="btn red" onclick="delUser(${i})">Remove</button>`:''}</td></tr>`).join('')}
+function delUser(i){if(current.r!=='Admin')return;business.users.splice(i,1);save();refresh()}
+function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rio-editzz-premium-backup.json';a.click()}
+function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);if(!db.businesses){throw new Error('old format')}db.activeBusiness=db.activeBusiness||db.businesses[0].id;syncBusiness();save();refresh();alert('Backup restored')}catch(e){alert('Invalid multi-business backup')}};r.readAsText(f)}
+function wipe(){if(current.r!=='Admin')return alert('Admin only');if(confirm('Delete all data?')){db={employees:[],attendance:[],history:[],leaves:[],advances:[],settings:{name:'Rio EditzZ',phone:'',email:'',address:'',currency:'Rs.'},users:[{u:'admin',p:'admin123',r:'Admin'}]};save();refresh()}}
+function renderChart(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let s=d.toISOString().slice(0,10),p=business.attendance.filter(a=>a.date===s&&a.present).length;days.push({d:s.slice(5),p})}let max=Math.max(1,...days.map(x=>x.p));chart.innerHTML=days.map(x=>`<div class="bar" style="height:${Math.max(8,x.p/max*150)}px"><span>${x.d}</span></div>`).join('')}
+
+function dayCount(from,to){let a=new Date(from),b=new Date(to);return Math.floor((b-a)/86400000)+1}
+function fillEmployeeSelect(id){let s=document.getElementById(id);if(!s)return;s.innerHTML='<option value="">Select employee</option>'+business.employees.map(e=>`<option value="${e.id}">${esc(e.name)} (${esc(e.empId)})</option>`).join('')}
+function addLeave(){if(current.r==='Viewer')return;let eid=le.value;if(!eid||!lf.value||!lt.value)return alert('Select employee and dates');let item={id:crypto.randomUUID(),employeeId:eid,from:lf.value,to:lt.value,type:ltype.value,status:'Pending',days:dayCount(lf.value,lt.value)};business.leaves.push(item);save();refresh();alert('Leave added')}
+function renderLeaves(){leaveRows.innerHTML=(business.leaves||[]).slice().reverse().map(x=>{let e=business.employees.find(y=>y.id===x.employeeId);return `<tr><td>${esc(e?.name||'Deleted')}</td><td>${x.from} → ${x.to}</td><td>${esc(x.type)}</td><td>${x.days}</td><td><span class="badge ${x.status==='Approved'?'green':'orange'}">${x.status}</span></td><td class="actions"><button class="btn green" onclick="setLeave('${x.id}','Approved')">Approve</button><button class="btn red" onclick="setLeave('${x.id}','Rejected')">Reject</button></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">No leave records.</td></tr>'}
+function setLeave(id,status){if(current.r==='Viewer')return;let x=business.leaves.find(y=>y.id===id);if(x){x.status=status;save();refresh()}}
+
+function getAdvanceDeduction(employeeId){
+  return (business.advances||[]).filter(a=>a.employeeId===employeeId && !a.repaid && (+a.balance||0)>0)
+    .reduce((sum,a)=>sum+Math.min(+a.deductAmount||0,+a.balance||0),0);
+}
+function renderAdvances(){
+  const rows=document.getElementById('advanceRows');
+  if(!rows)return;
+  rows.innerHTML=(business.advances||[]).slice().reverse().map(x=>{
+    const e=business.employees.find(y=>y.id===x.employeeId);
+    const balance=typeof x.balance==='number'?x.balance:(+x.amount||0);
+    const status=x.repaid||balance<=0?'Paid':'Outstanding';
+    return `<tr>
+      <td>${x.date}</td><td>${esc(e?.name||'Deleted')}</td><td>${esc(x.desc||'Advance / Loan')}</td>
+      <td>${money(x.amount)}</td><td>${money(balance)}</td><td>${money(x.deductAmount||0)}</td>
+      <td><span class="badge ${status==='Paid'?'green':'orange'}">${status}</span></td>
+      <td class="actions"><button class="btn ghost" onclick="toggleAdvance('${x.id}')">${status==='Paid'?'Reopen':'Mark Paid'}</button>
+      <button class="btn red" onclick="deleteAdvance('${x.id}')">Remove</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8" class="empty">No advance / loan records.</td></tr>';
+}
+function addAdvance(){
+  if(!current || current.r==='Viewer')return;
+  const eid=document.getElementById('ae').value;
+  const amount=Number(document.getElementById('avamt').value)||0;
+  let deduct=Number(document.getElementById('avdeduct').value)||0;
+  const date=document.getElementById('avdate').value||today();
+  const desc=document.getElementById('avdesc').value.trim()||'Salary advance';
+  if(!eid)return alert('Please select an employee.');
+  if(amount<=0)return alert('Please enter an advance / loan amount greater than 0.');
+  if(deduct<=0)deduct=amount;
+  if(deduct>amount)deduct=amount;
+  if(!Array.isArray(business.advances))business.advances=[];
+  business.advances.push({
+    id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),
+    employeeId:eid,date,amount,originalAmount:amount,balance:amount,
+    deductAmount:deduct,desc,repaid:false
+  });
+  document.getElementById('avamt').value='';
+  document.getElementById('avdeduct').value='';
+  document.getElementById('avdesc').value='';
+  save();refresh();
+  alert('Advance / loan added successfully. The deduction will be included in payroll.');
+}
+function salaryDownloadRows(){
+  let from=sdFrom.value,to=sdTo.value,eid=sdEmployee.value;
+  let rows=(business.history||[]).filter(h=>(!eid||h.employeeId===eid)&&(!from||h.to>=from)&&(!to||h.from<=to));
+  return rows;
+}
+function updateSalaryDownloadSummary(){
+  let rows=salaryDownloadRows();
+  sdCount.textContent=rows.length;
+  sdTotal.textContent=money(rows.reduce((s,r)=>s+(+r.total||0),0));
+  sdPreview.innerHTML=rows.length?`<div class="table"><table><thead><tr><th>EMPLOYEE</th><th>PERIOD</th><th>NET SALARY</th><th>STATUS</th></tr></thead><tbody>${rows.map(r=>{let e=business.employees.find(x=>x.id===r.employeeId);return `<tr><td>${esc(e?.name||'Unknown')}</td><td>${r.from} → ${r.to}</td><td>${money(r.total)}</td><td>${esc(r.status||'Paid')}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">No salary records match the selected filters.</div>';
+}
+function downloadSalary(){
+  let rows=salaryDownloadRows();
+  if(!rows.length)return alert('No salary records found for the selected filters.');
+  let destination=sdDestination.value,format=sdFormat.value;
+  if(format==='csv'){
+    let csv='Employee,WMP ID,From,To,Net Salary,Status\n'+rows.map(r=>{let e=business.employees.find(x=>x.id===r.employeeId);return [e?.name||'',e?.empId||'',r.from,r.to,r.total,r.status||'Paid'].map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')}).join('\n');
+    let blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=`${(business.code||'BUSINESS')}_Salary_Report.csv`;a.click();URL.revokeObjectURL(url);return;
+  }
+  if(destination==='print'||format==='print'){
+    window.print();return;
+  }
+  // Browser download: create a clean HTML salary report that can be printed or saved as PDF.
+  let content=`<html><head><title>${esc(business.name)} Salary Report</title><style>body{font-family:Arial;padding:30px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:8px;text-align:left}h1{margin-bottom:4px}</style></head><body><h1>${esc(business.name)}</h1><p>Salary Report</p><table><tr><th>Employee</th><th>WMP ID</th><th>Period</th><th>Net Salary</th><th>Status</th></tr>${rows.map(r=>{let e=business.employees.find(x=>x.id===r.employeeId);return `<tr><td>${esc(e?.name||'Unknown')}</td><td>${esc(e?.empId||'')}</td><td>${r.from} → ${r.to}</td><td>${money(r.total)}</td><td>${esc(r.status||'Paid')}</td></tr>`}).join('')}</table></body></html>`;
+  let blob=new Blob([content],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`${(business.code||'BUSINESS')}_Salary_Report.html`;a.click();URL.revokeObjectURL(url);
+}
+function updateOverview(){
+  if(ovEmployees){ovEmployees.textContent=business.employees.length;ovAttendance.textContent=business.attendance.length;ovLeave.textContent=(business.leaves||[]).length;ovAdvances.textContent=(business.advances||[]).length;ovPayroll.textContent=(business.history||[]).length;ovUsers.textContent=business.users.length;let bal=(business.advances||[]).filter(a=>!a.repaid).reduce((s,a)=>s+(+a.balance||0),0);if(dAdvance)dAdvance.textContent=money(bal)}
+}
+function refresh(){dEmp.textContent=business.employees.length;let p=business.attendance.filter(a=>a.date===today()&&a.present);dPresent.textContent=p.length;dPresentSub.textContent=(business.employees.length?Math.round(p.length/business.employees.length*100):0)+'% attendance';dOt.textContent=p.reduce((s,a)=>s+(+a.otHours||0),0).toFixed(2);let ym=today().slice(0,7),paid=business.history.filter(h=>h.created.startsWith(ym));dPaid.textContent=money(paid.reduce((s,h)=>s+h.total,0));dPaidSub.textContent=paid.length+' salary records';renderEmployees();renderAttendance();populatePayroll();renderHistory();renderUsers();renderChart();fillEmployeeSelect('le');fillEmployeeSelect('ae');renderLeaves();renderAdvances();loadSettings();fillSalaryDownloadEmployees();updateSalaryDownloadSummary();updateOverview()}
+lf.value=today();lt.value=today();avdate.value=today();rf.value=today();rt.value=today();sdFrom.value=today();sdTo.value=today();loginBrand.textContent=business.name;if(businessNameBadge)businessNameBadge.textContent=business.name;refresh();previewWmpId();
+</script>
+</body>
+</html>
